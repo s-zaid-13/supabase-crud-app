@@ -26,5 +26,16 @@ if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
 _client: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 
 
+st.write("URL:", repr(SUPABASE_URL))
+st.write(
+    "KEY length:",
+    len(SUPABASE_SERVICE_ROLE_KEY) if SUPABASE_SERVICE_ROLE_KEY else "EMPTY",
+)
+st.write(
+    "KEY starts:",
+    repr(SUPABASE_SERVICE_ROLE_KEY[:15]) if SUPABASE_SERVICE_ROLE_KEY else "N/A",
+)
+
+
 def get_client() -> Client:
     return _client
