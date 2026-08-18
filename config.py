@@ -1,12 +1,24 @@
 import os
+import streamlit as st
 from dotenv import load_dotenv
 from supabase import create_client, Client
 
 load_dotenv()
 
-SUPABASE_URL = os.getenv("SUPABASE_URL")
-SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
-SUPABASE_BUCKET = os.getenv("SUPABASE_BUCKET", "user-files")
+
+def get_config(key: str, default: str = None):
+    value = os.getenv(key)
+    if value:
+        return value
+    try:
+        return st.secrets[key]
+    except Exception:
+        return default
+
+
+SUPABASE_URL = get_config("SUPABASE_URL")
+SUPABASE_SERVICE_ROLE_KEY = get_config("SUPABASE_SERVICE_ROLE_KEY")
+SUPABASE_BUCKET = get_config("SUPABASE_BUCKET", "user-files")
 
 if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
     raise EnvironmentError("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. ")
