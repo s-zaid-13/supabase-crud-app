@@ -23,8 +23,6 @@ SUPABASE_BUCKET = get_config("SUPABASE_BUCKET", "user-files")
 if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
     raise EnvironmentError("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY. ")
 
-_client: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-
 
 st.write("URL:", repr(SUPABASE_URL))
 st.write(
@@ -35,6 +33,8 @@ st.write(
     "KEY starts:",
     repr(SUPABASE_SERVICE_ROLE_KEY[:15]) if SUPABASE_SERVICE_ROLE_KEY else "N/A",
 )
+
+_client: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 
 
 def get_client() -> Client:
